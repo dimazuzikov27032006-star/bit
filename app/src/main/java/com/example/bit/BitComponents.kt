@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -15,10 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.bit.ui.theme.BitColors
 
 @Composable
@@ -37,23 +35,18 @@ fun ValueDisplayCard(value: Int, accentColor: Color) {
     ) {
         Text(
             text = "DEC: $value",
-            color = accentColor,
-            fontFamily = FontFamily.Monospace,
-            fontWeight = FontWeight.Bold,
-            fontSize = 24.sp
+            style = MaterialTheme.typography.displaySmall,
+            color = accentColor
         )
         Text(
             text = "HEX: $hexString",
-            color = BitColors.TextPrimary,
-            fontFamily = FontFamily.Monospace,
-            fontWeight = FontWeight.SemiBold,
-            fontSize = 18.sp
+            style = MaterialTheme.typography.titleMedium,
+            color = BitColors.TextPrimary
         )
         Text(
             text = "BIN: $binFormatted",
-            color = BitColors.TextMuted,
-            fontFamily = FontFamily.Monospace,
-            fontSize = 12.sp
+            style = MaterialTheme.typography.bodySmall,
+            color = BitColors.TextMuted
         )
     }
 }
@@ -107,17 +100,17 @@ fun BitMatrix32(
                     ) {
                         Text(
                             text = bit.toString(),
-                            color = if (isSet) BitColors.ChassisDark else BitColors.TextPrimary,
-                            fontFamily = FontFamily.Monospace,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = if (compact) 13.sp else 16.sp
+                            style = if (compact)
+                                MaterialTheme.typography.bodyLarge
+                            else
+                                MaterialTheme.typography.titleSmall,
+                            color = if (isSet) BitColors.ChassisDark else BitColors.TextPrimary
                         )
                         if (!compact) {
                             Text(
                                 text = bitIndex.toString(),
-                                color = if (isSet) BitColors.ChassisDark.copy(alpha = 0.7f) else BitColors.TextMuted,
-                                fontFamily = FontFamily.Monospace,
-                                fontSize = 9.sp
+                                style = MaterialTheme.typography.displayLarge,
+                                color = if (isSet) BitColors.ChassisDark.copy(alpha = 0.7f) else BitColors.TextMuted
                             )
                         }
                     }
@@ -147,9 +140,7 @@ fun TactileButton(
     ) {
         Text(
             text = text,
-            fontFamily = FontFamily.Monospace,
-            fontWeight = FontWeight.Bold,
-            fontSize = 12.sp
+            style = MaterialTheme.typography.labelMedium
         )
     }
 }

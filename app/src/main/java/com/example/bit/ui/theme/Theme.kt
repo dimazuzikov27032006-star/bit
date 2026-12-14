@@ -5,5 +5,8 @@ import androidx.compose.runtime.Composable
 
 @Composable
 fun BitTheme(content: @Composable () -> Unit) {
-    MaterialTheme(typography = Typography, content = content)
+    MaterialTheme(
+        typography = Typography,
+        content = content
+    )
 }

@@ -8,10 +8,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.bit.ui.theme.BitColors
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -36,16 +33,13 @@ fun BitCalculatorScreen() {
             Column {
                 Text(
                     text = "BIT-SYNTH // 32",
-                    color = BitColors.BitOn,
-                    fontFamily = FontFamily.Monospace,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 18.sp
+                    style = MaterialTheme.typography.titleLarge,
+                    color = BitColors.BitOn
                 )
                 Text(
                     text = "INT32 HARDWARE INSPECTOR",
-                    color = BitColors.TextMuted,
-                    fontFamily = FontFamily.Monospace,
-                    fontSize = 10.sp
+                    style = MaterialTheme.typography.labelSmall,
+                    color = BitColors.TextMuted
                 )
             }
 
@@ -64,9 +58,7 @@ fun BitCalculatorScreen() {
                     ) {
                         Text(
                             text = item.title,
-                            fontFamily = FontFamily.Monospace,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold
+                            style = MaterialTheme.typography.bodyMedium
                         )
                     }
                 }

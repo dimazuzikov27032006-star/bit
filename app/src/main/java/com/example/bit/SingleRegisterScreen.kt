@@ -2,16 +2,15 @@ package com.example.bit
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.bit.ui.theme.BitColors
 import kotlin.random.Random
 
@@ -33,8 +32,7 @@ fun SingleRegisterScreen() {
         label = {
             Text(
                 "Ввод DEC (от -2147483648 до 2147483647)",
-                fontFamily = FontFamily.Monospace,
-                fontSize = 12.sp
+                style = MaterialTheme.typography.bodySmall
             )
         },
         singleLine = true,

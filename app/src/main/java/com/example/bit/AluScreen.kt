@@ -9,10 +9,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.bit.ui.theme.BitColors
 import kotlin.random.Random
 
@@ -54,8 +51,7 @@ fun AluScreen() {
             ) {
                 Text(
                     text = op.label,
-                    fontFamily = FontFamily.Monospace,
-                    fontWeight = FontWeight.Bold
+                    style = MaterialTheme.typography.labelMedium
                 )
             }
         }
@@ -109,16 +105,13 @@ private fun RegisterBlock(
         ) {
             Text(
                 text = title,
-                color = if (readOnly) activeColor else BitColors.TextPrimary,
-                fontFamily = FontFamily.Monospace,
-                fontWeight = FontWeight.Bold,
-                fontSize = 12.sp
+                style = MaterialTheme.typography.labelLarge,
+                color = if (readOnly) activeColor else BitColors.TextPrimary
             )
             Text(
                 text = "DEC: $value | 0x${value.toUInt().toString(16).uppercase().padStart(8, '0')}",
-                color = if (readOnly) activeColor else BitColors.TextMuted,
-                fontFamily = FontFamily.Monospace,
-                fontSize = 11.sp
+                style = MaterialTheme.typography.bodyMedium,
+                color = if (readOnly) activeColor else BitColors.TextMuted
             )
         }
 
@@ -136,10 +129,10 @@ private fun RegisterBlock(
                 horizontalArrangement = Arrangement.End
             ) {
                 TextButton(onClick = onRandom, contentPadding = PaddingValues(horizontal = 8.dp)) {
-                    Text("RND", color = BitColors.TextPrimary, fontFamily = FontFamily.Monospace, fontSize = 11.sp)
+                    Text("RND", style = MaterialTheme.typography.bodyMedium, color = BitColors.TextPrimary)
                 }
                 TextButton(onClick = onClear, contentPadding = PaddingValues(horizontal = 8.dp)) {
-                    Text("CLR", color = BitColors.BitSignOn, fontFamily = FontFamily.Monospace, fontSize = 11.sp)
+                    Text("CLR", style = MaterialTheme.typography.bodyMedium, color = BitColors.BitSignOn)
                 }
             }
         }
